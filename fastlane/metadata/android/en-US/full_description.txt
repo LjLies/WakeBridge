@@ -1,0 +1,7 @@
+<p>WakeBridge counts the time you actually sleep, using Gadgetbridge and a watch or band that reports when you fall asleep and wake up (for example Amazfit/Mi Band, Zepp OS and Xiaomi devices), and rings the alarm once you've slept as long as you set. Brief awakenings pause the count.</p>
+<ul>
+<li>Separate settings for naps and nights, with a timeline of the day.</li>
+<li>Nights never ring later than the night's end.</li>
+<li>A fail-safe alarm, and a backup that rings the phone if the watch hasn't reported you awake a few minutes after the alarm.</li>
+</ul>
+<p>Requires Gadgetbridge.</p>
