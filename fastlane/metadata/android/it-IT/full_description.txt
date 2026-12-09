@@ -1,0 +1,7 @@
+<p>WakeBridge conta il tempo in cui dormi davvero, grazie a Gadgetbridge e a un orologio o braccialetto che segnala quando ti addormenti e ti svegli (per esempio Amazfit/Mi Band, Zepp OS e dispositivi Xiaomi), e fa suonare la sveglia quando hai dormito quanto hai impostato. I brevi risvegli mettono in pausa il conteggio.</p>
+<ul>
+<li>Impostazioni separate per i pisolini e per la notte, con una linea temporale della giornata.</li>
+<li>Di notte la sveglia non suona mai dopo la fine della notte.</li>
+<li>Una sveglia di sicurezza, e una di riserva che fa suonare il telefono se pochi minuti dopo la sveglia l'orologio non ha ancora segnalato il risveglio.</li>
+</ul>
+<p>Richiede Gadgetbridge.</p>
