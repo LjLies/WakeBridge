@@ -62,6 +62,13 @@ installed by [F-Droid's sdkmanager](https://gitlab.com/fdroid/sdkmanager) as on 
 server, so F-Droid can reproduce the release APK byte for byte. It uploads the debug APK, and the
 release APK when the repository has the release key.
 
+To publish a release: give the new versionCode a changelog in
+`fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (and `it-IT/`), then either push
+the tag `v<versionName>` or run the workflow by hand (Actions → Build → Run workflow) with
+"Publish a release" ticked. A versionName with a hyphen (`0.6.0-beta1`) becomes a pre-release,
+which F-Droid offers only to those with "unstable updates" on. The store texts, icon and
+changelogs in `fastlane/metadata/android/` are what F-Droid shows.
+
 To build without accepting Google's Android SDK license, use the open SDK from
 [LjLies/Android-Development](https://github.com/LjLies/Android-Development). The APKs work the
 same but aren't byte-identical to ones built with Google's SDK:
