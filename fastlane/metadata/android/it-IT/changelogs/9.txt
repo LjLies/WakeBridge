@@ -1,0 +1,4 @@
+• Dopo un riavvio, la sveglia del telefono suona anche prima dello sblocco.
+• Aprendo l'app tutti i timer vengono ripristinati, e l'app avvisa se Android l'ha arrestata forzatamente facendole perdere gli eventi di Gadgetbridge.
+• Una notte iniziata a telefono spento o ad app fermata viene attivata appena l'app riparte.
+• Usa timer esatti dove il telefono lo consente.
