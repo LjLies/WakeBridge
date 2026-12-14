@@ -1,4 +1,4 @@
 • After a restart, the phone alarm rings even before the phone is unlocked.
 • Opening the app puts every timer back, and tells you if Android force-stopped it, which makes it miss Gadgetbridge's events.
 • A night whose start was missed, with the phone off or the app stopped, is armed as soon as the app runs again.
-• Uses exact timers where the phone allows them. Setup now always asks to let the app run in the background, which it needs to keep listening to Gadgetbridge.
+• Uses exact timers where the phone allows them.
