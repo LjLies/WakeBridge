@@ -3,15 +3,18 @@ package io.github.ljlies.wakebridge
 import android.Manifest
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.widget.Toast
+import android.os.PowerManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** Day, Night and Settings panes. Also opened by long-pressing the Quick Settings tile. */
 class MainActivity : AppCompatActivity() {
@@ -51,7 +54,29 @@ class MainActivity : AppCompatActivity() {
         if (seen == 0L || stopped.isEmpty()) return
         val at = java.time.Instant.ofEpochMilli(stopped.maxOf { it.timestamp })
         EventLog.add(this, getString(R.string.log_force_stopped, Format.dateTime(this, at)))
-        Toast.makeText(this, R.string.toast_force_stopped, Toast.LENGTH_LONG).show()
+        explainForceStop()
+    }
+
+    /**
+     * Without unrestricted battery use, says why it matters and then asks Android for it (the
+     * same request as in Setup and info). With it, points at the battery savers that stop apps.
+     */
+    private fun explainForceStop() {
+        val exempt = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+        val dialog = MaterialAlertDialogBuilder(this).setTitle(R.string.force_stopped_title)
+        if (exempt) {
+            dialog.setMessage(getString(R.string.force_stopped_body) + "\n\n" + getString(R.string.force_stopped_battery_saver))
+                .setPositiveButton(android.R.string.ok, null)
+        } else {
+            dialog.setMessage(getString(R.string.force_stopped_body) + "\n\n" + getString(R.string.force_stopped_ask_battery))
+                .setNegativeButton(R.string.force_stopped_not_now, null)
+                .setPositiveButton(R.string.force_stopped_continue) { _, _ ->
+                    startActivity(
+                        Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))
+                    )
+                }
+        }
+        dialog.show()
     }
 
     override fun onNewIntent(intent: android.content.Intent) {

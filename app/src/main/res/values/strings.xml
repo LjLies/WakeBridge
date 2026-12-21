@@ -81,7 +81,12 @@
     <string name="log_started">Started: %s</string>
     <string name="log_night_caught_up">The night started while the phone was off or the app stopped: armed now</string>
     <string name="log_force_stopped">The app was force-stopped (%s): Gadgetbridge\'s events and the app\'s timers were lost until now</string>
-    <string name="toast_force_stopped">WakeBridge was force-stopped, so it missed events until now. If you didn\'t stop it yourself, the phone\'s battery saver may have: look for a setting that lets WakeBridge run without restrictions or start automatically.</string>
+    <string name="force_stopped_title">WakeBridge was stopped</string>
+    <string name="force_stopped_body">WakeBridge was force-stopped, so until now it missed Gadgetbridge\'s events and its timers. Opening it has set its timers again.</string>
+    <string name="force_stopped_ask_battery">So that Android doesn\'t hold back its timers when you rarely open the app, allow it unrestricted battery use: the next screen asks for it.</string>
+    <string name="force_stopped_battery_saver">If you didn\'t stop it yourself, the phone\'s battery saver may have: look for a setting that lets WakeBridge run without restrictions or start automatically.</string>
+    <string name="force_stopped_continue">Continue</string>
+    <string name="force_stopped_not_now">Not now</string>
     <string name="log_phone_only_setting">Set to ring only on the phone</string>
     <string name="log_simulated">Simulating a Gadgetbridge event from Setup and info</string>
     <string name="log_phone_only">The watch isn\'t connected: only the phone will ring</string>

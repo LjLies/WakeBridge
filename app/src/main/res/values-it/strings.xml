@@ -79,7 +79,12 @@
     <string name="log_started">Avviata: %s</string>
     <string name="log_night_caught_up">La notte è iniziata a telefono spento o con l\'app fermata: attivata ora</string>
     <string name="log_force_stopped">L\'app è stata arrestata forzatamente (%s): fino a ora ha perso gli eventi di Gadgetbridge e i suoi timer</string>
-    <string name="toast_force_stopped">WakeBridge è stata arrestata forzatamente, quindi fino a ora ha perso gli eventi. Se non l\'hai fermata tu, può averlo fatto il risparmio energetico del telefono: cerca un\'impostazione che le consenta di funzionare senza restrizioni o di avviarsi automaticamente.</string>
+    <string name="force_stopped_title">WakeBridge è stata arrestata</string>
+    <string name="force_stopped_body">WakeBridge è stata arrestata forzatamente, quindi fino a ora ha perso gli eventi di Gadgetbridge e i suoi timer. Aprendola, i timer sono stati reimpostati.</string>
+    <string name="force_stopped_ask_battery">Perché Android non rimandi i suoi timer quando apri l\'app di rado, consentile un uso della batteria senza restrizioni: la prossima schermata lo chiede.</string>
+    <string name="force_stopped_battery_saver">Se non l\'hai fermata tu, può averlo fatto il risparmio energetico del telefono: cerca un\'impostazione che le consenta di funzionare senza restrizioni o di avviarsi automaticamente.</string>
+    <string name="force_stopped_continue">Continua</string>
+    <string name="force_stopped_not_now">Non ora</string>
     <string name="log_phone_only_setting">Impostato per suonare solo sul telefono</string>
     <string name="log_simulated">Simulazione di un evento di Gadgetbridge da Configurazione e informazioni</string>
     <string name="log_phone_only">L\'orologio non è connesso: suonerà solo il telefono</string>
