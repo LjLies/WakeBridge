@@ -6,12 +6,7 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.content.FileProvider
 import java.io.File
-import java.text.SimpleDateFormat
 import java.time.Duration
-import java.time.Instant
-import java.util.Date
-import java.util.Locale
-import java.util.TimeZone
 
 /** Shares the event log, as text or as a text file. */
 object LogShare {
@@ -26,9 +21,8 @@ object LogShare {
             appendLine("Android ${Build.VERSION.RELEASE}")
             appendLine("${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine()
-            // Oldest first, with the full date and seconds, unlike on screen,
-            // to compare with other clocks and logs
-            EventLog.entries(context).asReversed().forEach { appendLine("${format("yyyy-MM-dd HH:mm:ss", it.at)}  ${it.english}") }
+            // Oldest first, unlike on screen
+            EventLog.entries(context).asReversed().forEach { appendLine("${Format.logTime(it.at)}  ${it.english}") }
         }
     }
 
@@ -40,7 +34,7 @@ object LogShare {
         val now = Session.now()
         val dir = File(context.cacheDir, "shared").apply { mkdirs() }
         dir.listFiles()?.filter { it.lastModified() < now.minus(KEEP).toEpochMilli() }?.forEach { it.delete() }
-        val stamp = format("yyyy-MM-dd-HHmmss", now)
+        val stamp = Format.logTime(now, "yyyy-MM-dd-HHmmss")
         val file = File(dir, "wakebridge-diagnostics-$stamp.txt")
         file.writeText(text)
         val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
@@ -49,10 +43,6 @@ object LogShare {
         send.clipData = ClipData.newRawUri(null, uri) // carries the permission through the chooser
         choose(context, send)
     }
-
-    private fun format(pattern: String, instant: Instant): String =
-        SimpleDateFormat(pattern, Locale.ROOT).apply { timeZone = TimeZone.getTimeZone(Session.clock.zone) }
-            .format(Date.from(instant))
 
     private fun choose(context: Context, send: Intent) = context.startActivity(Intent.createChooser(send, null))
 }

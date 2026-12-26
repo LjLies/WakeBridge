@@ -140,7 +140,7 @@ class LogShareTest {
         assertEquals(1, EventLog.entries(app).size)
         answer(DialogInterface.BUTTON_POSITIVE)
         assertEquals(0, EventLog.entries(app).size)
-        assertEquals("Nothing yet", activity.findViewById<TextView>(R.id.event_log).text.toString())
+        assertTrue(activity.findViewById<TextView>(R.id.log_empty).isShown)
         assertFalse(activity.findViewById<Button>(R.id.clear_log).isEnabled)
     }
 

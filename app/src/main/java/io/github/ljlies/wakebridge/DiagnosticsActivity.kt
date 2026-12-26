@@ -4,9 +4,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
@@ -69,7 +71,9 @@ class DiagnosticsActivity : AppCompatActivity() {
 
     private fun refresh() {
         val log = EventLog.format(this)
-        findViewById<TextView>(R.id.event_log).text = log.ifEmpty { getString(R.string.log_empty) }
+        findViewById<TextView>(R.id.event_log).text = log
+        findViewById<View>(R.id.event_log).isVisible = log.isNotEmpty()
+        findViewById<View>(R.id.log_empty).isVisible = log.isEmpty()
         findViewById<Button>(R.id.clear_log).isEnabled = log.isNotEmpty()
         invalidateOptionsMenu()
     }

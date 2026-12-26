@@ -8,6 +8,8 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
 import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 object Format {
     fun time(context: Context, instant: Instant): String =
@@ -23,6 +25,11 @@ object Format {
             context, instant.toEpochMilli(),
             DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH
         )
+
+    /** The same whatever the language, with the seconds, to compare the event log with others. */
+    fun logTime(instant: Instant, pattern: String = "yyyy-MM-dd HH:mm:ss"): String =
+        SimpleDateFormat(pattern, Locale.ROOT).apply { timeZone = TimeZone.getTimeZone(Session.clock.zone) }
+            .format(Date.from(instant))
 
     /** Date and time in [context]'s own language ([dateTime] always uses the phone's), for the event log. */
     fun loggedDateTime(context: Context, instant: Instant): String {

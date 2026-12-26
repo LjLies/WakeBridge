@@ -37,7 +37,7 @@ object EventLog {
         prefs(context).getString(KEY, null)?.split("\n")?.filter { it.isNotEmpty() } ?: emptyList()
 
     fun format(context: Context): String =
-        entries(context).joinToString("\n") { "${Format.dateTime(context, it.at)}  ${it.message}" }
+        entries(context).joinToString("\n") { "${Format.logTime(it.at)}  ${it.message}" }
 
     fun clear(context: Context) {
         prefs(context).edit().clear().apply()
