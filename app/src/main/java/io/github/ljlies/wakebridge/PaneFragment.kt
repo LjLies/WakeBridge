@@ -258,7 +258,7 @@ class PaneFragment : Fragment() {
         if (night) {
             when {
                 state?.kind == Session.Kind.NIGHT -> {
-                    Session.cancel(context, getString(R.string.log_cancelled))
+                    Session.cancel(context, { getString(R.string.log_cancelled) })
                     if (settings.nightEvery) {
                         toast(getString(R.string.toast_skipped, Format.time(context, settings.nightStart)))
                     }
@@ -269,7 +269,7 @@ class PaneFragment : Fragment() {
             }
         } else {
             if (state?.kind == Session.Kind.NAP) {
-                Session.cancel(context, getString(R.string.log_cancelled))
+                Session.cancel(context, { getString(R.string.log_cancelled) })
             } else if (state?.kind == Session.Kind.NIGHT) {
                 toast(getString(R.string.toast_night_running))
             } else if (settings.dayEvery) {

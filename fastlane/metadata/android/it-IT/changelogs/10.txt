@@ -1,0 +1,1 @@
+• Nuova schermata Diagnostica, nelle Impostazioni, con il log degli eventi, che prima era in Configurazione e informazioni. Si può condividere come file di testo o come testo.

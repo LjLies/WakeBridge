@@ -191,9 +191,9 @@ object Session {
             else -> null
         }
         state = state.copy(wakeAt = wakeAt)
-        EventLog.add(context, context.getString(R.string.log_started, describe(context, state)))
-        if (settings.phoneOnly) EventLog.add(context, context.getString(R.string.log_phone_only_setting))
-        else if (disconnected) EventLog.add(context, context.getString(R.string.log_phone_only))
+        EventLog.add(context) { getString(R.string.log_started, describe(this, state)) }
+        if (settings.phoneOnly) EventLog.add(context) { getString(R.string.log_phone_only_setting) }
+        else if (disconnected) EventLog.add(context) { getString(R.string.log_phone_only) }
         if (wakeAt != null && !phoneOnly) Gadgetbridge.setAlarm(context, address, wakeAt)
         save(context, state)
         Scheduler.scheduleSession(context, state)
@@ -202,7 +202,7 @@ object Session {
     }
 
     /** Cancels the active session, if any, removing its alarm from the watch. */
-    fun cancel(context: Context, reason: String, undoable: Boolean = false) {
+    fun cancel(context: Context, reason: Context.() -> String, undoable: Boolean = false) {
         val state = current(context) ?: return
         val now = now()
         Settings(context).watchAddress?.let { withdraw(context, it, state) }
@@ -232,7 +232,7 @@ object Session {
         val address = Settings(context).watchAddress ?: return false
         if (state.wakeAt != null && !state.phoneOnly) Gadgetbridge.setAlarm(context, address, state.wakeAt)
         if (state.kind == Kind.NAP) NapLedger.add(context, state.sleptAt(now()).negated())
-        EventLog.add(context, context.getString(R.string.log_undone))
+        EventLog.add(context) { getString(R.string.log_undone) }
         save(context, state)
         Scheduler.scheduleSession(context, state)
         PhoneAlarm.sync(context, state)
@@ -241,7 +241,7 @@ object Session {
 
     fun onFellAsleep(context: Context) {
         val now = now()
-        EventLog.add(context, context.getString(R.string.log_fell_asleep))
+        EventLog.add(context) { getString(R.string.log_fell_asleep) }
         prefs(context).edit().putLong("last_fell_asleep", now.toEpochMilli()).apply()
         val state = checkTimers(context, now) ?: startAutoNap(context, now) ?: return onChanged(context)
         markAsleep(context, state, now)
@@ -276,7 +276,7 @@ object Session {
         val settings = Settings(context)
         if (!settings.dayEvery) return null
         if (settings.isNightTime(now.atZone(clock.zone).toLocalTime())) return null
-        EventLog.add(context, context.getString(R.string.log_auto_nap))
+        EventLog.add(context) { getString(R.string.log_auto_nap) }
         val result = start(context, Kind.NAP, Duration.ofMinutes(settings.napMinutes.toLong()), settings.dayWakeMode)
         return if (result == StartResult.STARTED) current(context) else null
     }
@@ -287,7 +287,7 @@ object Session {
      */
     fun handOverToNight(context: Context, nap: State, night: () -> StartResult) {
         val wasAsleep = nap.asleep
-        EventLog.add(context, context.getString(R.string.log_night_takeover))
+        EventLog.add(context) { getString(R.string.log_night_takeover) }
         if (night() != StartResult.STARTED) return
         val state = current(context) ?: return
         if (wasAsleep) markAsleep(context, state, now())
@@ -295,7 +295,7 @@ object Session {
 
     fun onWokeUp(context: Context) {
         val now = now()
-        EventLog.add(context, context.getString(R.string.log_woke_up))
+        EventLog.add(context) { getString(R.string.log_woke_up) }
         prefs(context).edit().putLong("last_woke_up", now.toEpochMilli()).apply()
         val state = checkTimers(context, now)
         if (state == null) {
@@ -319,14 +319,13 @@ object Session {
             else -> null
         }
         Settings(context).watchAddress?.let { if (!state.phoneOnly) moveAlarm(context, it, state.wakeAt, wakeAt) }
-        EventLog.add(
-            context,
+        EventLog.add(context) {
             if (wakeAt != null) {
-                context.getString(R.string.log_paused_alarm, slept.toMinutes(), state.target.toMinutes(), Format.time(context, wakeAt))
+                getString(R.string.log_paused_alarm, slept.toMinutes(), state.target.toMinutes(), Format.time(this, wakeAt))
             } else {
-                context.getString(R.string.log_paused, slept.toMinutes(), state.target.toMinutes())
+                getString(R.string.log_paused, slept.toMinutes(), state.target.toMinutes())
             }
-        )
+        }
         val updated = state.copy(slept = slept, asleepSince = null, wakeAt = wakeAt)
         save(context, updated)
         Scheduler.scheduleSession(context, updated)
@@ -348,11 +347,11 @@ object Session {
             return null
         }
         if (state.deadline != null && now >= state.deadline) {
-            cancel(context, context.getString(R.string.log_expired, Settings(context).expiryHours))
+            cancel(context, { getString(R.string.log_expired, Settings(context).expiryHours) })
             return null
         }
         if (state.latest != null && now >= state.latest) {
-            cancel(context, context.getString(R.string.log_night_over))
+            cancel(context, { getString(R.string.log_night_over) })
             return null
         }
         return state
@@ -361,7 +360,7 @@ object Session {
     /** The alarm went off: the session is over, its watch alarm is removed a little later. */
     private fun finish(context: Context, state: State) {
         val wakeAt = state.wakeAt ?: now()
-        EventLog.add(context, context.getString(R.string.log_finished))
+        EventLog.add(context) { getString(R.string.log_finished) }
         if (state.kind == Kind.NAP) NapLedger.add(context, state.sleptAt(wakeAt))
         if (!state.phoneOnly) {
             prefs(context).edit().putLong("cleanup_at", wakeAt.plus(CLEANUP_DELAY).toEpochMilli()).apply()

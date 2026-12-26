@@ -185,14 +185,14 @@ class SessionTest {
     @Test
     fun cancelWithdrawsTheAlarm() {
         nap(20, WakeMode.FIXED)
-        Session.cancel(app, "test")
+        Session.cancel(app, { "test" })
         assertEquals(listOf("SET 14:20", "DISMISS WakeBridge"), commands())
     }
 
     @Test
     fun undoRestoresACancelledNap() {
         nap(20, WakeMode.FIXED)
-        Session.cancel(app, "test", undoable = true)
+        Session.cancel(app, { "test" }, undoable = true)
         commands()
         at("2026-11-09T14:00:05")
         assertEquals(true, Session.undo(app))
@@ -203,7 +203,7 @@ class SessionTest {
     @Test
     fun undoExpires() {
         nap(20, WakeMode.FIXED)
-        Session.cancel(app, "test", undoable = true)
+        Session.cancel(app, { "test" }, undoable = true)
         at("2026-11-09T14:00:30")
         assertEquals(false, Session.undo(app))
         assertNull(Session.current(app))
@@ -217,7 +217,7 @@ class SessionTest {
         at("2026-11-09T15:00:00")
         Session.onFellAsleep(app)
         assertEquals(listOf("SET 15:25"), commands())
-        Session.cancel(app, "test")
+        Session.cancel(app, { "test" })
         commands()
 
         at("2026-11-09T23:00:00")
@@ -362,7 +362,7 @@ class SessionTest {
         at("2026-11-09T21:00:00")
         Scheduler.armNight(app)
         assertNotNull(Session.current(app))
-        Session.cancel(app, "test")
+        Session.cancel(app, { "test" })
         at("2026-11-10T21:00:00")
         Scheduler.armNight(app)
         assertNull("only tonight", Session.current(app))
@@ -444,7 +444,7 @@ class SessionTest {
         at("2026-11-09T14:05:00")
         Session.onFellAsleep(app)
         assertEquals(Instant.parse("2026-11-09T14:30:00Z"), PhoneAlarm.pendingAt(app))
-        Session.cancel(app, "test")
+        Session.cancel(app, { "test" })
         assertNull(PhoneAlarm.pendingAt(app))
     }
 
@@ -477,7 +477,7 @@ class SessionTest {
         Scheduler.restore(app)
         at("2026-11-09T21:00:00")
         Scheduler.armNight(app)
-        Session.cancel(app, "skip tonight")
+        Session.cancel(app, { "skip tonight" })
         commands()
         at("2026-11-09T23:00:00")
         Scheduler.restore(app)

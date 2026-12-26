@@ -120,7 +120,7 @@
     <string name="settings_watch_manual">Enter address manually</string>
     <string name="settings_watch_manual_message">The watch\'s Bluetooth address, as shown in Gadgetbridge\'s device info.</string>
     <string name="settings_watch_invalid">That isn\'t a Bluetooth address (AA:BB:CC:DD:EE:FF)</string>
-    <string name="setup_summary">Gadgetbridge settings, permissions and event log</string>
+    <string name="setup_summary">Gadgetbridge settings and permissions</string>
     <string name="last_event">Last event: fell asleep, %s</string>
     <string name="settings_alarms_category">Alarms</string>
     <string name="settings_fail_safe_title">Fail-safe alarm</string>
@@ -179,9 +179,22 @@
     <string name="setup_remove_test_alarm">Remove test alarm</string>
     <string name="setup_never">never</string>
     <string name="setup_events_status">Last fell asleep: %1$s\nLast woke up: %2$s</string>
-    <string name="setup_log_title">Recent events</string>
-    <string name="setup_log_empty">Nothing yet</string>
-    <string name="setup_clear_log">Clear</string>
+    <string name="setup_diagnostics_body">The events received from Gadgetbridge, and what WakeBridge did with them, are in the log.</string>
+    <string name="setup_open_diagnostics">Open diagnostics</string>
+
+    <!-- Diagnostics and sharing them: the same words as in the other apps -->
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_summary">The log of events, to check or share</string>
+    <string name="log_title">Log</string>
+    <string name="log_empty">Nothing yet</string>
+    <string name="log_clear">Clear</string>
+    <string name="log_clear_ask">Clear the log?</string>
+    <string name="log_clear_body">It can\'t be brought back.</string>
+    <string name="share">Share</string>
+    <string name="share_title">Share diagnostics</string>
+    <string name="share_body">The file holds the versions of WakeBridge and Android, the phone\'s model and the log, which shows when you slept and when your alarms were set, rang or were cancelled.</string>
+    <string name="share_file">As file</string>
+    <string name="share_text">As text</string>
 
     <!-- Status card (layout A): a short state, then the numbers, alarm time first -->
     <string name="title_asleep">Asleep</string>

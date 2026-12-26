@@ -145,19 +145,17 @@
 
         <TextView
             style="@style/SetupHeading"
-            android:text="@string/setup_log_title" />
+            android:text="@string/diagnostics_title" />
 
         <TextView
-            android:id="@+id/event_log"
             style="@style/SetupBody"
-            android:fontFamily="monospace"
-            android:textIsSelectable="true" />
+            android:text="@string/setup_diagnostics_body" />
 
         <Button
-            android:id="@+id/clear_log"
+            android:id="@+id/open_diagnostics"
             style="?attr/materialButtonOutlinedStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/setup_clear_log" />
+            android:text="@string/setup_open_diagnostics" />
     </LinearLayout>
 </ScrollView>

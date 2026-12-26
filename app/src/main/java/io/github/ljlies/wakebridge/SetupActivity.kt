@@ -47,15 +47,14 @@ class SetupActivity : AppCompatActivity() {
         findViewById<Button>(R.id.remove_test_alarm).setOnClickListener {
             val address = settings.watchAddress ?: return@setOnClickListener
             Gadgetbridge.dismissAlarms(this, address, Gadgetbridge.TEST_ALARM_TITLE)
-            EventLog.add(this, getString(R.string.log_test_alarm_removed))
+            EventLog.add(this) { getString(R.string.log_test_alarm_removed) }
             refresh()
         }
         // Act as if Gadgetbridge had sent its broadcast, through the same receiver
         findViewById<Button>(R.id.simulate_asleep).setOnClickListener { simulate(Gadgetbridge.ACTION_FELL_ASLEEP) }
         findViewById<Button>(R.id.simulate_awake).setOnClickListener { simulate(Gadgetbridge.ACTION_WOKE_UP) }
-        findViewById<Button>(R.id.clear_log).setOnClickListener {
-            EventLog.clear(this)
-            refresh()
+        findViewById<Button>(R.id.open_diagnostics).setOnClickListener {
+            startActivity(Intent(this, DiagnosticsActivity::class.java))
         }
     }
 
@@ -71,7 +70,7 @@ class SetupActivity : AppCompatActivity() {
     }
 
     private fun simulate(action: String) {
-        EventLog.add(this, getString(R.string.log_simulated))
+        EventLog.add(this) { getString(R.string.log_simulated) }
         SleepEventReceiver().onReceive(this, Intent(action))
         refresh()
     }
@@ -84,7 +83,7 @@ class SetupActivity : AppCompatActivity() {
         }
         val at = Session.now().plus(2, ChronoUnit.MINUTES).plus(59, ChronoUnit.SECONDS).truncatedTo(ChronoUnit.MINUTES)
         Gadgetbridge.setAlarm(this, address, at, Gadgetbridge.TEST_ALARM_TITLE)
-        EventLog.add(this, getString(R.string.log_test_alarm, Format.time(this, at)))
+        EventLog.add(this) { getString(R.string.log_test_alarm, Format.time(this, at)) }
         refresh()
     }
 
@@ -98,8 +97,6 @@ class SetupActivity : AppCompatActivity() {
             Session.lastFellAsleep(this)?.let { Format.dateTime(this, it) } ?: never,
             Session.lastWokeUp(this)?.let { Format.dateTime(this, it) } ?: never,
         )
-        findViewById<TextView>(R.id.event_log).text =
-            EventLog.format(this).ifEmpty { getString(R.string.setup_log_empty) }
         refreshPermissions()
     }
 

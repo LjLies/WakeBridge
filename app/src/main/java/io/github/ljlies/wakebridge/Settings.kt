@@ -135,6 +135,7 @@ class Settings(context: Context) {
         const val KEY_WATCH_ADDRESS = "watch_address"
         const val KEY_WATCH_NAME = "watch_name"
         const val KEY_SETUP = "setup"
+        const val KEY_DIAGNOSTICS = "diagnostics"
         const val KEY_NAP_MINUTES = "nap_minutes"
         const val KEY_DAY_EVERY = "day_every"
         const val KEY_DAY_WAKE_MODE = "day_wake_mode"

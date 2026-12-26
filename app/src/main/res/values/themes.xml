@@ -13,6 +13,13 @@
 
     <style name="Theme.WakeBridge" parent="Theme.WakeBridge.Base" />
 
+    <!-- Diagnostics and Share: the status bar has the colour of the screen under it -->
+    <style name="Theme.WakeBridge.Plain">
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">@bool/light_theme</item>
+        <item name="colorOnPrimary">@color/on_accent_deep</item>
+    </style>
+
     <!-- Screens with their own title bar -->
     <style name="Theme.WakeBridge.WithActionBar" parent="Theme.Material3.DayNight">
         <item name="colorPrimary">@color/accent_deep</item>

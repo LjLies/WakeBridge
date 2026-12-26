@@ -11,6 +11,11 @@
             app:key="setup"
             app:icon="@drawable/ic_pref_info"
             app:title="@string/setup_title" />
+        <Preference
+            app:key="diagnostics"
+            app:icon="@drawable/ic_pref_diagnostics"
+            app:title="@string/diagnostics_title"
+            app:summary="@string/diagnostics_summary" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/settings_alarms_category">
