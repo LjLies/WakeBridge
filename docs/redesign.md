@@ -243,17 +243,18 @@ fix-third-party-alarms: SET_ALARM prefers unused slots, DISMISS_ALARM marks them
   apps Android sees as rarely used). "Unrestricted battery use" is no longer marked optional in
   Setup and info. Notifications are also asked for when only the phone rings.
 
-## Round 8: sharing the event log (built in 0.6.0)
-- Follows "Sharing logs" in LjL-Droid's app guidelines (proposed in its pull request 12), so logs
-  are shared the same way from every app. The log stays in Setup and info > Recent events, with a
-  Share button, off while the log is empty.
-- Share asks "As file" (a .txt attached, no text in the share) or "As text".
-- When the user slept is what the log is for, so nothing is left out; the same dialog says what
-  the log tells.
-- The shared text is in English whatever the app's language, with full dates and seconds, and
-  starts with the app's version, Android's and the phone's model.
-- For that, each event is saved both in the app's language, for the screen, and in English.
-  Events saved by earlier versions have only the former and are shared as they are.
+## Round 8: Diagnostics and sharing the event log (built in 0.6.0)
+- Follows "Sharing logs" in LjL-Droid's app guidelines (proposed in its pull request 12), which
+  sets the screens, words and file so that every app shares logs the same way. Change the design
+  there, not here.
+- The event log moved from Setup and info to a Diagnostics screen of its own, opened from
+  Settings; Setup and info links to it. Clear now asks first.
+- The share icon opens the Share screen: "As file" (a .txt attached, no text in the share) or
+  "As text". There's nothing to choose, since when the user slept is what the log is for: the
+  screen says what the log tells instead.
+- The shared text is in English whatever the app's language. For that, each event is saved both in
+  the app's language, for the screen, and in English. Events saved by earlier versions have only
+  the former and are shared as they are.
 - The log still holds the latest 30 events.
 
 ## Status and how to continue (end of 9 November 2026)

@@ -46,6 +46,20 @@
             android:theme="@style/Theme.WakeBridge.Setup" />
 
         <activity
+            android:name=".DiagnosticsActivity"
+            android:exported="false"
+            android:label="@string/diagnostics_title"
+            android:parentActivityName=".MainActivity"
+            android:theme="@style/Theme.WakeBridge.Plain" />
+
+        <activity
+            android:name=".ShareActivity"
+            android:exported="false"
+            android:label="@string/share_title"
+            android:parentActivityName=".DiagnosticsActivity"
+            android:theme="@style/Theme.WakeBridge.Plain" />
+
+        <activity
             android:name=".RingActivity"
             android:directBootAware="true"
             android:excludeFromRecents="true"

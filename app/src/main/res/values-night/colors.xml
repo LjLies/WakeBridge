@@ -19,4 +19,6 @@
     <color name="legend_panel">#243034</color>
     <color name="legend_quiet">#8A9599</color>
     <color name="legend_on_accent">#00363F</color>
+    <!-- Text on accent_deep, which is pale in the dark theme -->
+    <color name="on_accent_deep">#00363F</color>
 </resources>

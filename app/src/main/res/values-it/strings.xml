@@ -118,7 +118,7 @@
     <string name="settings_watch_manual">Inserisci l\'indirizzo a mano</string>
     <string name="settings_watch_manual_message">L\'indirizzo Bluetooth dell\'orologio, come appare nelle informazioni sul dispositivo in Gadgetbridge.</string>
     <string name="settings_watch_invalid">Non è un indirizzo Bluetooth (AA:BB:CC:DD:EE:FF)</string>
-    <string name="setup_summary">Impostazioni di Gadgetbridge, permessi e registro eventi</string>
+    <string name="setup_summary">Impostazioni di Gadgetbridge e permessi</string>
     <string name="last_event">Ultimo evento: inizio del sonno, %s</string>
     <string name="settings_alarms_category">Sveglie</string>
     <string name="settings_fail_safe_title">Sveglia di sicurezza</string>
@@ -173,16 +173,22 @@
     <string name="setup_remove_test_alarm">Rimuovi la sveglia di prova</string>
     <string name="setup_never">mai</string>
     <string name="setup_events_status">Ultimo addormentamento: %1$s\nUltimo risveglio: %2$s</string>
-    <string name="setup_log_title">Eventi recenti</string>
-    <string name="setup_log_empty">Ancora niente</string>
-    <string name="setup_clear_log">Cancella</string>
-    <string name="setup_share_log">Condividi</string>
+    <string name="setup_diagnostics_body">Gli eventi ricevuti da Gadgetbridge, e cosa ne ha fatto WakeBridge, sono nel registro eventi.</string>
+    <string name="setup_open_diagnostics">Apri la diagnostica</string>
 
-    <!-- Sharing the event log -->
-    <string name="log_share_title">Condividi gli eventi recenti</string>
-    <string name="log_share_body">Questi eventi mostrano quando hai dormito, e quando le sveglie sono state impostate, sono suonate o sono state annullate. In cima vengono aggiunti le versioni di WakeBridge e di Android e il modello del telefono.</string>
-    <string name="log_share_file">Come file</string>
-    <string name="log_share_text">Come testo</string>
+    <!-- Diagnostics and sharing them: the same words as in the other apps -->
+    <string name="diagnostics_title">Diagnostica</string>
+    <string name="diagnostics_summary">Registro eventi, da controllare o condividere</string>
+    <string name="log_title">Registro eventi</string>
+    <string name="log_empty">Ancora niente</string>
+    <string name="log_clear">Cancella</string>
+    <string name="log_clear_ask">Cancellare il registro eventi?</string>
+    <string name="log_clear_body">Non si può recuperare.</string>
+    <string name="share">Condividi</string>
+    <string name="share_title">Condividi la diagnostica</string>
+    <string name="share_body">Il registro eventi: quando hai dormito, e quando le sveglie sono state impostate, sono suonate o sono state annullate. In cima vengono aggiunti le versioni di WakeBridge e di Android e il modello del telefono.</string>
+    <string name="share_file">Come file</string>
+    <string name="share_text">Come testo</string>
 
     <!-- Scheda di stato (layout A) -->
     <string name="title_asleep">Sonno in corso</string>

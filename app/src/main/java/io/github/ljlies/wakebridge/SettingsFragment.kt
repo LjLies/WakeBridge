@@ -37,6 +37,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             startActivity(Intent(requireContext(), SetupActivity::class.java))
             true
         }
+        findPreference<Preference>(Settings.KEY_DIAGNOSTICS)!!.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), DiagnosticsActivity::class.java))
+            true
+        }
         updateSummaries()
     }
 

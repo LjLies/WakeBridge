@@ -22,10 +22,13 @@ object LogShare {
     fun text(context: Context): String {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName
         return buildString {
-            appendLine("WakeBridge $version, Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}")
+            appendLine("WakeBridge $version")
+            appendLine("Android ${Build.VERSION.RELEASE}")
+            appendLine("${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine()
-            // The full date and seconds, unlike on screen, to compare with other clocks and logs
-            EventLog.entries(context).forEach { appendLine("${format("yyyy-MM-dd HH:mm:ss", it.at)}  ${it.english}") }
+            // Oldest first, with the full date and seconds, unlike on screen,
+            // to compare with other clocks and logs
+            EventLog.entries(context).asReversed().forEach { appendLine("${format("yyyy-MM-dd HH:mm:ss", it.at)}  ${it.english}") }
         }
     }
 
@@ -38,7 +41,7 @@ object LogShare {
         val dir = File(context.cacheDir, "shared").apply { mkdirs() }
         dir.listFiles()?.filter { it.lastModified() < now.minus(KEEP).toEpochMilli() }?.forEach { it.delete() }
         val stamp = format("yyyy-MM-dd-HHmmss", now)
-        val file = File(dir, "wakebridge-events-$stamp.txt")
+        val file = File(dir, "wakebridge-diagnostics-$stamp.txt")
         file.writeText(text)
         val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)

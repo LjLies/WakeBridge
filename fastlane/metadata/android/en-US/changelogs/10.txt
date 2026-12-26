@@ -1,1 +1,1 @@
-• The event log in Setup and info can be shared, as a text file or as text.
+• New Diagnostics screen, in Settings, with the event log that was in Setup and info. It can be shared as a text file or as text.
