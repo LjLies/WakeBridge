@@ -22,8 +22,8 @@ android {
         applicationId = "io.github.ljlies.wakebridge"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.5.2"
+        versionCode = 10
+        versionName = "0.6.0"
     }
 
     // Only the app's own languages, so library texts match the rest of the app

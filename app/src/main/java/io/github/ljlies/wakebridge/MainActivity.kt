@@ -53,7 +53,7 @@ class MainActivity : AppCompatActivity() {
         // The first time, there's no telling which exits are new
         if (seen == 0L || stopped.isEmpty()) return
         val at = java.time.Instant.ofEpochMilli(stopped.maxOf { it.timestamp })
-        EventLog.add(this, getString(R.string.log_force_stopped, Format.dateTime(this, at)))
+        EventLog.add(this) { getString(R.string.log_force_stopped, Format.loggedDateTime(this, at)) }
         explainForceStop()
     }
 

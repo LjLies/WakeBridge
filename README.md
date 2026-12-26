@@ -33,7 +33,8 @@ The design is recorded in [docs/redesign.md](docs/redesign.md).
 - **Quick Settings tile**: tap starts the Day pane's nap; tap during a session cancels it, with
   a few seconds to undo; long-press opens the app.
 - **Setup screen**: Gadgetbridge settings step by step, phone permissions, a test alarm and an
-  event log.
+  event log, which you can share as a file or as text. It shows when you slept, and is shared in
+  English with the phone's model and the versions of WakeBridge and Android.
 - English and Italian (with gendered Italian forms on Android 14+).
 
 ## How it works

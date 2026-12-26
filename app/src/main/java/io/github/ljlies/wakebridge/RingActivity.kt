@@ -35,12 +35,12 @@ class RingActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.ring_time).text = Format.time(this, Session.now())
         findViewById<Button>(R.id.ring_stop).setOnClickListener {
-            EventLog.add(this, getString(R.string.log_backup_stopped))
+            EventLog.add(this) { getString(R.string.log_backup_stopped) }
             finish()
         }
         findViewById<Button>(R.id.ring_snooze).setOnClickListener {
             PhoneAlarm.schedule(this, Session.now().plus(PhoneAlarm.SNOOZE))
-            EventLog.add(this, getString(R.string.log_backup_snoozed))
+            EventLog.add(this) { getString(R.string.log_backup_snoozed) }
             finish()
         }
         startRinging()

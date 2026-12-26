@@ -34,7 +34,7 @@ class WakeTileService : TileService() {
     override fun onClick() {
         val settings = Settings(this)
         when {
-            Session.checkTimers(this) != null -> Session.cancel(this, getString(R.string.log_cancelled), undoable = true)
+            Session.checkTimers(this) != null -> Session.cancel(this, { getString(R.string.log_cancelled) }, undoable = true)
             Session.undoUntil(this) != null -> Session.undo(this)
             else -> {
                 val result = Session.start(

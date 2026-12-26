@@ -65,7 +65,7 @@ object PhoneAlarm {
     fun onWokeUp(context: Context) {
         if (pendingAt(context) == null) return
         cancel(context)
-        EventLog.add(context, context.getString(R.string.log_backup_cancelled))
+        EventLog.add(context) { getString(R.string.log_backup_cancelled) }
     }
 
     private fun ringIntent(context: Context): PendingIntent =
@@ -88,7 +88,7 @@ object PhoneAlarm {
     /** Rings: a full-screen notification opens [RingActivity], which plays the sound. */
     fun ring(context: Context) {
         prefs(context).edit().clear().apply()
-        EventLog.add(context, context.getString(R.string.log_backup_ringing))
+        EventLog.add(context) { getString(R.string.log_backup_ringing) }
         ensureChannel(context)
         val full = PendingIntent.getActivity(
             context, 2, Intent(context, RingActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),

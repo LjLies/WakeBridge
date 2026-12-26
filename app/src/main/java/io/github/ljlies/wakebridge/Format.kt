@@ -3,6 +3,7 @@ package io.github.ljlies.wakebridge
 import android.content.Context
 import android.text.format.DateFormat
 import android.text.format.DateUtils
+import java.text.SimpleDateFormat
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
@@ -22,6 +23,13 @@ object Format {
             context, instant.toEpochMilli(),
             DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH
         )
+
+    /** Date and time in [context]'s own language ([dateTime] always uses the phone's), for the event log. */
+    fun loggedDateTime(context: Context, instant: Instant): String {
+        val locale = context.resources.configuration.locales[0]
+        val skeleton = if (DateFormat.is24HourFormat(context)) "MMMdHm" else "MMMdhma"
+        return SimpleDateFormat(DateFormat.getBestDateTimePattern(locale, skeleton), locale).format(Date.from(instant))
+    }
 
     /** "45 min", "7 h", "7 h 30 min". */
     fun duration(context: Context, duration: Duration): String = minutes(context, duration.toMinutes().toInt())

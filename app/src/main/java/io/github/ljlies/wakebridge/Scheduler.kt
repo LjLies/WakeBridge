@@ -95,7 +95,7 @@ object Scheduler {
         if (!settings.isNightTime(now.atZone(Session.clock.zone).toLocalTime())) return
         val handled = prefs(context).getLong("night_handled", 0)
         if (handled >= started.toEpochMilli()) return
-        EventLog.add(context, context.getString(R.string.log_night_caught_up))
+        EventLog.add(context) { getString(R.string.log_night_caught_up) }
         armNight(context)
     }
 
@@ -128,31 +128,31 @@ object Scheduler {
             .putLong("night_handled", previousOccurrence(settings.nightStart).toEpochMilli()).apply()
         if (!settings.nightEvery && !settings.nightTonight) {
             if (current?.kind == Session.Kind.NAP) {
-                Session.cancel(context, context.getString(R.string.log_nap_ended_by_night))
+                Session.cancel(context, { getString(R.string.log_nap_ended_by_night) })
             }
             return
         }
         settings.nightTonight = false
         if (current?.kind == Session.Kind.NIGHT) {
-            EventLog.add(context, context.getString(R.string.log_night_skipped))
+            EventLog.add(context) { getString(R.string.log_night_skipped) }
             return
         }
 
         var target = Duration.ofMinutes(settings.nightMinutes.toLong())
         if (settings.nightIncludeNaps) {
             val naps = NapLedger.today(context)
-            if (!naps.isZero) EventLog.add(context, context.getString(R.string.log_naps_counted, naps.toMinutes()))
+            if (!naps.isZero) EventLog.add(context) { getString(R.string.log_naps_counted, naps.toMinutes()) }
             target -= naps
         }
         if (target <= Duration.ZERO) {
-            EventLog.add(context, context.getString(R.string.log_night_covered))
-            if (current?.kind == Session.Kind.NAP) Session.cancel(context, context.getString(R.string.log_nap_ended_by_night))
+            EventLog.add(context) { getString(R.string.log_night_covered) }
+            if (current?.kind == Session.Kind.NAP) Session.cancel(context, { getString(R.string.log_nap_ended_by_night) })
             return
         }
         // The watch away at night start: rather than no alarm at all, ring the phone at the night's end
         var mode = settings.nightWakeMode
         if (Session.canStart(context, mode) == Session.StartResult.DISCONNECTED) {
-            EventLog.add(context, context.getString(R.string.log_night_disconnected))
+            EventLog.add(context) { getString(R.string.log_night_disconnected) }
             mode = WakeMode.FIXED
         }
         val latest = nextOccurrence(settings.nightEnd)

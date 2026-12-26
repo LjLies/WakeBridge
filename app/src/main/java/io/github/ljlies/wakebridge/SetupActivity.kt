@@ -21,6 +21,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.time.temporal.ChronoUnit
 
 /** How to set up Gadgetbridge and the phone, plus checks that events and alarms get through. */
@@ -47,12 +48,13 @@ class SetupActivity : AppCompatActivity() {
         findViewById<Button>(R.id.remove_test_alarm).setOnClickListener {
             val address = settings.watchAddress ?: return@setOnClickListener
             Gadgetbridge.dismissAlarms(this, address, Gadgetbridge.TEST_ALARM_TITLE)
-            EventLog.add(this, getString(R.string.log_test_alarm_removed))
+            EventLog.add(this) { getString(R.string.log_test_alarm_removed) }
             refresh()
         }
         // Act as if Gadgetbridge had sent its broadcast, through the same receiver
         findViewById<Button>(R.id.simulate_asleep).setOnClickListener { simulate(Gadgetbridge.ACTION_FELL_ASLEEP) }
         findViewById<Button>(R.id.simulate_awake).setOnClickListener { simulate(Gadgetbridge.ACTION_WOKE_UP) }
+        findViewById<Button>(R.id.share_log).setOnClickListener { shareLog() }
         findViewById<Button>(R.id.clear_log).setOnClickListener {
             EventLog.clear(this)
             refresh()
@@ -71,9 +73,21 @@ class SetupActivity : AppCompatActivity() {
     }
 
     private fun simulate(action: String) {
-        EventLog.add(this, getString(R.string.log_simulated))
+        EventLog.add(this) { getString(R.string.log_simulated) }
         SleepEventReceiver().onReceive(this, Intent(action))
         refresh()
+    }
+
+    /** Says what the log tells about the user, and offers to share it. */
+    private fun shareLog() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.log_share_title)
+            .setMessage(R.string.log_share_body)
+            .setNeutralButton(android.R.string.cancel, null)
+            // The negative button comes before the positive one: the file first, as in the other apps
+            .setNegativeButton(R.string.log_share_file) { _, _ -> LogShare.shareFile(this, LogShare.text(this)) }
+            .setPositiveButton(R.string.log_share_text) { _, _ -> LogShare.shareText(this, LogShare.text(this)) }
+            .show()
     }
 
     private fun testAlarm() {
@@ -84,7 +98,7 @@ class SetupActivity : AppCompatActivity() {
         }
         val at = Session.now().plus(2, ChronoUnit.MINUTES).plus(59, ChronoUnit.SECONDS).truncatedTo(ChronoUnit.MINUTES)
         Gadgetbridge.setAlarm(this, address, at, Gadgetbridge.TEST_ALARM_TITLE)
-        EventLog.add(this, getString(R.string.log_test_alarm, Format.time(this, at)))
+        EventLog.add(this) { getString(R.string.log_test_alarm, Format.time(this, at)) }
         refresh()
     }
 
@@ -98,8 +112,9 @@ class SetupActivity : AppCompatActivity() {
             Session.lastFellAsleep(this)?.let { Format.dateTime(this, it) } ?: never,
             Session.lastWokeUp(this)?.let { Format.dateTime(this, it) } ?: never,
         )
-        findViewById<TextView>(R.id.event_log).text =
-            EventLog.format(this).ifEmpty { getString(R.string.setup_log_empty) }
+        val log = EventLog.format(this)
+        findViewById<TextView>(R.id.event_log).text = log.ifEmpty { getString(R.string.setup_log_empty) }
+        findViewById<Button>(R.id.share_log).isEnabled = log.isNotEmpty()
         refreshPermissions()
     }
 

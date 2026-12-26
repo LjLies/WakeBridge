@@ -182,6 +182,13 @@
     <string name="setup_log_title">Recent events</string>
     <string name="setup_log_empty">Nothing yet</string>
     <string name="setup_clear_log">Clear</string>
+    <string name="setup_share_log">Share</string>
+
+    <!-- Sharing the event log -->
+    <string name="log_share_title">Share recent events</string>
+    <string name="log_share_body">These events show when you slept, and when your alarms were set, rang or were cancelled. The versions of WakeBridge and Android and the phone\'s model are added at the top.</string>
+    <string name="log_share_file">As file</string>
+    <string name="log_share_text">As text</string>
 
     <!-- Status card (layout A): a short state, then the numbers, alarm time first -->
     <string name="title_asleep">Asleep</string>
