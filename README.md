@@ -8,11 +8,24 @@ Zepp OS and Xiaomi devices). Gadgetbridge tells WakeBridge when you fall asleep 
 WakeBridge counts the time asleep and has Gadgetbridge set the alarm on the watch. Brief
 awakenings pause the count.
 
-The app is in English and Italian.
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Night sleep: asleep, with the alarm after 7 h 30 min of sleep and the night on the timeline">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="Day naps: a 30-minute nap in progress">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="The timeline of the day, with the night's start and end">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%" alt="Settings: the watch, the fail-safe and phone backup alarms">
+</p>
+
+## Installing
+
+- **F-Droid:** add the [LjL-Droid](https://github.com/LjLies/LjL-Droid) repository by opening
+  [this link](https://fdroid.link/#https://ljlies.github.io/LjL-Droid/repo?fingerprint=A54E24739F3816E0BDD8DCBF87FB3B72E744462E4E4E8DE1A5914713F6190DE0)
+  on the phone, then install WakeBridge.
+- **APK:** from the [releases](https://github.com/LjLies/WakeBridge/releases).
+
+Android 8.0 or later and [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge) are
+needed. The setup screen walks through Gadgetbridge's settings.
 
 ## Features
-
-The design is recorded in [docs/redesign.md](docs/redesign.md).
 
 - **Day and Night panes**, mirroring each other: "Next nap" / "Every nap" and "Tonight" /
   "Every night", a sleep amount slider, and **Wake me**:
@@ -36,40 +49,24 @@ The design is recorded in [docs/redesign.md](docs/redesign.md).
 - **Diagnostics** (in Settings): the event log, which you can share as a file or as text. It shows
   when you slept, and is shared in English with the phone's model and the versions of WakeBridge
   and Android.
-- English and Italian (with gendered Italian forms on Android 14+).
 
-## How it works
+## Good to know
 
-| Direction | Gadgetbridge interface |
-|---|---|
-| Gadgetbridge → WakeBridge | Device actions "On Fall Asleep" / "On Wake Up" set to *Send Broadcast*, with WakeBridge as the broadcast package. Default messages `nodomain.freeyourgadget.gadgetbridge.FellAsleep` / `.WokeUp` |
-| WakeBridge → Gadgetbridge | Intent API `nodomain.freeyourgadget.gadgetbridge.command.SET_ALARM` / `DISMISS_ALARM`, enabled per device with "Allow 3rd party apps to set alarms" |
-
-- The alarm rings on the watch, so it goes off even if the phone kills WakeBridge.
-- Gadgetbridge puts WakeBridge's alarms in a free slot (one that's off and has no name), titled
-  "WakeBridge". WakeBridge only ever dismisses alarms with that title, but it can't choose the
-  slot: give your own switched-off alarms a name so Gadgetbridge leaves them alone.
+- The alarm rings on the watch, so it goes off even if the phone stops WakeBridge.
+- Gadgetbridge puts WakeBridge's alarms in a free slot on the watch (one that's off and has no
+  name), titled "WakeBridge". WakeBridge only ever dismisses alarms with that title, but it can't
+  choose the slot: give your own switched-off alarms a name so Gadgetbridge leaves them alone.
 - Watch alarms have minute resolution, so wake-up times are rounded up to the next minute.
-- A finished alarm is removed from the watch 10 minutes after its time, so snoozing still works.
-- Gadgetbridge has no command to move an alarm, so a move is a dismissal followed by a new alarm.
-- WakeBridge can't tell whether a watch supports sleep events: the setup screen shows the last
-  ones received.
+- WakeBridge can't tell whether a watch reports sleep: the setup screen shows the last sleep
+  events received.
+- **Permissions:** notifications and full-screen alarms, exact alarms, starting after a reboot (to
+  set its alarms again), Bluetooth (to see whether the watch is connected), and being left
+  out of battery optimisation, which keeps the phone's own timers on time. WakeBridge has no
+  internet access.
 
 ## Building
 
 Standard Gradle build (`./gradlew assembleDebug`), Android 8.0 or newer.
-
-GitHub Actions (`.github/workflows/build.yml`) builds with Google's SDK platform and build-tools,
-installed by [F-Droid's sdkmanager](https://gitlab.com/fdroid/sdkmanager) as on F-Droid's build
-server, so F-Droid can reproduce the release APK byte for byte. It uploads the debug APK, and the
-release APK when the repository has the release key.
-
-To publish a release: give the new versionCode a changelog in
-`fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (and `it-IT/`), then either push
-the tag `v<versionName>` or run the workflow by hand (Actions → Build → Run workflow) with
-"Publish a release" ticked. A versionName with a hyphen (`0.6.0-beta1`) becomes a pre-release,
-which F-Droid offers only to those with "unstable updates" on. The store texts, icon and
-changelogs in `fastlane/metadata/android/` are what F-Droid shows.
 
 To build without accepting Google's Android SDK license, use the open SDK from
 [LjLies/Android-Development](https://github.com/LjLies/Android-Development). The APKs work the
@@ -85,3 +82,14 @@ ANDROID_HOME=~/oss-android-sdk ./gradlew assembleDebug testDebugUnitTest
 The unit tests use Robolectric, which downloads Android framework jars from Maven Central. If
 Central rate-limits you, set `robolectricRepoUrl` in `~/.gradle/gradle.properties` to a mirror,
 e.g. `https://maven-central.storage-download.googleapis.com/maven2`.
+
+### How it talks to Gadgetbridge
+
+| Direction | Gadgetbridge interface |
+|---|---|
+| Gadgetbridge → WakeBridge | Device actions "On Fall Asleep" / "On Wake Up" set to *Send Broadcast*, with WakeBridge as the broadcast package. Default messages `nodomain.freeyourgadget.gadgetbridge.FellAsleep` / `.WokeUp` |
+| WakeBridge → Gadgetbridge | Intent API `nodomain.freeyourgadget.gadgetbridge.command.SET_ALARM` / `DISMISS_ALARM`, enabled per device with "Allow 3rd party apps to set alarms" |
+
+Gadgetbridge has no command to move an alarm, so a move is a dismissal followed by a new alarm.
+A finished alarm stays on the watch for a few minutes, so snoozing still works. The design is in
+[docs/redesign.md](docs/redesign.md).
